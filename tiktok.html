@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mundo Cubo · Conexión con TikTok</title><link rel="stylesheet" href="estilo.css"></head>
+<body><div class="card">
+<h1>Conexión con TikTok</h1>
+<p class="sub">Página de retorno de la herramienta de publicación de Mundo Cubo.</p>
+<p id="msg">No se ha recibido ningún código.</p>
+<p><code id="code" style="word-break:break-all"></code></p>
+<button id="copiar" hidden>Copiar código</button>
+</div>
+<footer><a href="./">Inicio</a> · <a href="privacidad.html">Privacidad</a> · <a href="condiciones.html">Condiciones</a></footer>
+<script>
+const p=new URLSearchParams(location.search),c=p.get('code'),e=p.get('error');
+const m=document.getElementById('msg');
+if(c){m.textContent='Autorización correcta. Copia este código y pégalo en la terminal:';
+document.getElementById('code').textContent=c;const b=document.getElementById('copiar');b.hidden=false;
+b.onclick=()=>navigator.clipboard.writeText(c).then(()=>b.textContent='Copiado ✓');}
+else if(e){m.textContent='TikTok devolvió un error: '+e+' '+(p.get('error_description')||'');}
+</script></body></html>
